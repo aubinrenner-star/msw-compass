@@ -30,3 +30,139 @@ Object.assign(programs.find(p=>p.id==='fort'),{format:'Online classes · live se
 Object.assign(programs.find(p=>p.id==='baylor'),{format:'Online · weekly live Zoom classes',async:'Live'});
 Object.assign(programs.find(p=>p.id==='cleveland'),{format:'Asynchronous · no campus visits',async:'Yes'});
 Object.assign(programs.find(p=>p.id==='utep'),{months:24,durationLabel:'24 months · 5–6 semesters'});
+
+// Utah residency pricing audit, December 26, 2026.
+const residencyAudit = {
+  "arkansas": [
+    "flat",
+    "Same rate for U.S. residents",
+    "$350/credit including fees; Utah pays the same published online price. Accreditation review still needs monitoring.",
+    "https://degree.astate.edu/online-programs/business/msw/standard/"
+  ],
+  "fort": [
+    "flat",
+    "Same online rate nationwide",
+    "$362.73/credit online versus $778.81 campus nonresident. Campus-intensive travel costs are separate.",
+    "https://www.fhsu.edu/academic/gradschl/admission/tuition/"
+  ],
+  "delaware": [
+    "quote",
+    "Published online rate; confirm residency",
+    "$455/credit online plus registration, technology, distance education and books/access fees. A separate Utah surcharge was not explicitly ruled out; get a written total.",
+    "https://online.desu.edu/degrees/social-work/msw/"
+  ],
+  "kentucky": [
+    "conditional",
+    "Utah-specific rate; block pricing conditional",
+    "Utah-specific admissions page confirms online pricing. $790/credit ($47,400 at 60 credits), or $7,092.50 per qualifying term; $28,370 assumes four qualifying terms. Verify summer, fees and actual schedule.",
+    "https://socialworkonline.uky.edu/online-msw-utah/"
+  ],
+  "nmsu": [
+    "flat",
+    "Global Campus rate",
+    "$444.40/credit for online graduate coursework. WICHE/WRGP discounts do not apply to Global Campus; course and institutional fees may be separate.",
+    "https://global.nmsu.edu/cost"
+  ],
+  "eastern": [
+    "private",
+    "Private university online rate",
+    "$450 tuition plus $30 per-credit fee; no public-state residency premium assumed.",
+    "https://www.eastern.edu/academics/graduate-programs/master-social-work-msw-online"
+  ],
+  "uwf": [
+    "conditional",
+    "Nonresident waiver required",
+    "Published online $450/credit estimate. Eligible non-Florida online graduate students must apply for the 90% nonresident tuition waiver each semester; not retroactive. Confirm the MSW waiver and fees before enrollment.",
+    "https://uwf.edu/finance-and-administration/departments/controllers-office/student-accounts-and-cashier/third-party-authorization-and-tuition-waivers/online-tuition-waiver-info/"
+  ],
+  "alabama": [
+    "flat",
+    "Same distance rate nationwide",
+    "$480/credit distance education rate regardless of state residency. Confirm additional fees.",
+    "https://online.ua.edu/faqs/"
+  ],
+  "una": [
+    "flat",
+    "Online rate equals resident rate",
+    "$495/credit online vs $990/credit nonresident campus graduate tuition; fees may be separate.",
+    "https://www.una.edu/tuition/tuition-and-fees/graduate-student-resources.html"
+  ],
+  "utep": [
+    "flat",
+    "Same online rate nationwide",
+    "$510/credit online, regardless of residency; other charges may apply.",
+    "https://online.utep.edu/online-msw"
+  ],
+  "nmhu": [
+    "quote",
+    "Published online rate; confirm residency",
+    "$525/credit advertised MSW online. Confirm whether this applies without a separate nonresident charge and verify all required fees.",
+    "https://online.nmhu.edu/programs/msw-masters-social-work/tuition/"
+  ],
+  "boise": [
+    "flat",
+    "No out-of-state tuition",
+    "$565/credit; no online or nonresident tuition surcharge. Estimated field, admission and related costs may still apply.",
+    "https://www.boisestate.edu/online/online-master-of-social-work/"
+  ],
+  "lsu": [
+    "flat",
+    "Same online rate nationwide",
+    "$604/credit; published online total includes fees. No out-of-state premium.",
+    "https://www.online.lsu.edu/online-degree-programs/graduate/msw/"
+  ],
+  "saint": [
+    "private",
+    "Private university online rate",
+    "$625/credit published tuition. Ask for mandatory fee total.",
+    "https://stmary.edu/msw/msw-tuition"
+  ],
+  "utah": [
+    "local",
+    "Utah home-state online rate",
+    "$641.96/credit UOnline published rate, $38,517.60 for 60 credits; no nonresident premium applied. Ask about Title IV-E and employer support.",
+    "https://online.utah.edu/graduate-programs/social-work/"
+  ],
+  "campbell": [
+    "private",
+    "Private university online rate",
+    "$640/credit advertised online tuition; confirm required fees.",
+    "https://online.campbellsville.edu/online-degrees/msw-master-social-work/"
+  ],
+  "cleveland": [
+    "nonresident",
+    "Small nonresident surcharge",
+    "$656.90/credit nonresident online vs $655.90 resident: $60 extra over 60 credits. Other charges may apply.",
+    "https://onlinelearning.csuohio.edu/programs/online-msw-traditional"
+  ],
+  "wvu": [
+    "quote",
+    "Published online rate; confirm residency",
+    "$768/credit published regular-standing online tuition. Confirm Utah rate and whether the Online Learning Student Support fee is included.",
+    "https://online.wvu.edu/tuition-and-financial-aid/"
+  ],
+  "baylor": [
+    "private",
+    "Private university online rate",
+    "$1,100/credit advertised tuition; confirm mandatory course and enrollment fees.",
+    "https://socialwork.web.baylor.edu/admissions/online-master-social-work/online-social-work-msw-tuition-financial-aid"
+  ],
+  "howard": [
+    "private",
+    "Private university online rate",
+    "$1,288/credit advertised tuition; graduate annual fees of $846 and application/enrollment expenses may be additional. Confirm billing.",
+    "https://online.howard.edu/msw/admissions/tuition-and-financial-aid/?external_link=true"
+  ],
+  "uno": [
+    "nonresident",
+    "Substantial nonresident premium",
+    "2026–27 online graduate Social Work: $928 nonresident vs $490 resident; Utah is NOT eligible for the Omaha Urban Rate ($784). 63 credits = $58,464 before fees. Even if all 21 theoretical transfer credits were approved, 42 credits would still cost $38,976 before fees; not guaranteed.",
+    "https://www.unomaha.edu/accounting-services/cashiering-and-student-accounts/tuition-fees-and-refunds/tuition-rates.php"
+  ]
+};
+programs.forEach(p=>{const [category,label,note,url]=residencyAudit[p.id];Object.assign(p,{residencyCategory:category,residencyLabel:label,residencyNote:note,residencyUrl:url});p.sources.push(['Utah-resident tuition basis',url]);});
+Object.assign(programs.find(p=>p.id==='uno'),{cost:58464,tuition:58464,rate:928,costNote:'Utah nonresident online tuition; fees additional',utah:'Nonresident online rate; confirm Utah field placement',why:'Explicit second-master’s policy and Criminal Justice overlap, but expensive nonresident tuition.',risk:'Utah is excluded from Omaha Urban Rate. $58,464 before fees; 21-credit transfer is theoretical, not a guarantee.'});
+programs.find(p=>p.id==='uno').sources.push(['Regional discount states (Utah excluded)','https://catalog.unomaha.edu/aboutuno/tuition-fees/residency-tuition-purposes/']);
+Object.assign(programs.find(p=>p.id==='uwf'),{costNote:'Conditional online waiver estimate; fees may apply',risk:'Apply for nonresident waiver each semester; confirm intake, Utah placement, required fees and transfer eligibility.'});
+Object.assign(programs.find(p=>p.id==='nmsu'),{costNote:'Global Campus tuition; course/institutional fees may apply'});
+Object.assign(programs.find(p=>p.id==='howard'),{costNote:'Published tuition; annual graduate and other fees additional'});
